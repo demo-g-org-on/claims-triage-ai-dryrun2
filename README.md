@@ -1,29 +1,75 @@
-# AI repository template
+# TO CONFIRM
 
-Start a new AI system's repository from this template. It brings the CI/CD pipeline with the Holistic AI intake gate, so every AI system is registered and signed off before it reaches production.
+This proof of concept condenses customer messages into one sentence to reduce the text that needs to be read before classification. It does not implement a claims decision or routing workflow. Owner: TO CONFIRM.
 
-This README only describes the template. In your new repository's first pull request, Copilot replaces it with a README in Helia's AI repository format, written from your code.
+## Deployments
 
-## How to use it
+| Environment | AWS Bedrock AgentCore runtime | Snowflake objects |
+|---|---|---|
+| dev  | TO CONFIRM | TO CONFIRM |
+| test | TO CONFIRM | TO CONFIRM |
+| prod | TO CONFIRM | TO CONFIRM |
 
-1. Click **Use this template → Create a new repository** in the `demo-g-org-on` organization. Use one repository per AI system.
-2. Add your code on a branch and open a pull request.
-3. Copilot (**AI intake: README and answers file**) writes `README.md` in Helia's format and `ai-intake.json`, the same answers keyed by the intake form's ids. It checks the answers against the intake form and comments with the questions still open.
-4. Answer each `TO CONFIRM` in `README.md` and push. Copilot updates both files.
-5. Merge once CI passes. The **Deploy** pipeline then runs:
-   - build, then deploy to staging and UAT;
-   - **Stage 2: submit intake**: submits `ai-intake.json` to Holistic AI as an intake, once per repository;
-   - **Stage 3: intake approved?**: production waits until the intake is approved and the asset's sign-off decision says Approved;
-   - production, after a person approves the release.
+- Container image (ECR): TO CONFIRM
+- Infrastructure stack: TO CONFIRM
 
-## What's inside
+## AI models
 
-| Path | Purpose |
-|---|---|
-| `app/`, `tests/` | A small sample app and its test. Replace them with your system. |
-| `.github/workflows/ci.yml` | Runs the tests on every pull request. |
-| `.github/workflows/intake-readme.md` | The Copilot workflow that writes the README and `ai-intake.json`. `intake-readme.lock.yml` is its compiled form. |
-| `.github/workflows/deploy.yml` | The Deploy pipeline, with intake stages 2 and 3. |
-| `scripts/hai_intake.py` | Submits the intake (stage 2) and checks its approval (stage 3). |
+Anthropic Claude via the Anthropic API.
 
-The pipeline uses the organization's Holistic AI secrets and variables (`HAI_API_KEY`, `HAI_MCP_BOT_KEY`, `HAI_PROPERTIES_TOKEN`, `HAI_API_BASE_URL`, `HAI_INTAKE_WORKFLOW_ID`). A new repository needs no setup of its own.
+- Primary model and version: claude-sonnet-5-5 (configured)
+- Additional models and versions: None
+
+## What it does
+
+The summariser sends the full customer message to Anthropic and returns a one-sentence summary to its caller. A separate rule-based stub returns a positive or neutral label for input text; the repository does not wire the summary into the classifier or show who uses either output.
+
+## Governance
+
+- Technical owner: TO CONFIRM
+- Business owner: TO CONFIRM
+- Implementation type: Platform-Enabled
+- AI system type: Generative AI
+- Third-party suppliers: Anthropic
+
+## Data
+
+- Data sources: Customer message text supplied to the summariser; the upstream source is not shown.
+- Retrieval sources: None
+- Personal or protected data: Yes
+- Data type: TO CONFIRM
+- Supplied to Helia by a customer: TO CONFIRM
+- Hosting region: TO CONFIRM
+- Processing outside Australia: TO CONFIRM
+- How the data is used: TO CONFIRM
+
+## Human oversight and actions
+
+- Human oversight: TO CONFIRM
+- Who reviews the output: TO CONFIRM
+- What they check: TO CONFIRM
+- When they must escalate: TO CONFIRM
+- If the output is wrong: TO CONFIRM
+- Who can stop or override: TO CONFIRM
+- Actions in other systems: No
+
+## Tools and APIs
+
+- Uses MCP or another tool/API protocol: Yes
+- Tool: Anthropic Messages API, used to generate a one-sentence summary.
+- Data it can access: Receives the full customer message in the prompt; no access to source records is implemented.
+- Can write to or change another system: No
+- Authentication and permissions: The SDK uses API-key authentication and requests model inference; the key's permission scope is not shown.
+- Human approval before tool execution: Not required by the code; the summariser calls the API as soon as it is invoked.
+- Logging and reversal: No application-level logging, cancellation or reversal of the request is implemented; provider-side logging and retention are TO CONFIRM.
+
+## Risk screening
+
+- Uses or creates customer, personal or highly protected data: Yes. The summariser sends customer message text to Anthropic and generates a summary from it.
+- Interacts directly with customers, the public or third parties: No. The code has no external user interface or messaging flow; its supplier API call is described above.
+- Makes decisions or takes actions without human involvement: TO CONFIRM. The code generates a summary and a separate label but does not show how either is used.
+- Makes or materially influences decisions that affect people: TO CONFIRM. No downstream decision process is shown.
+- Outputs used for statutory, regulatory or compliance purposes: TO CONFIRM. No downstream reporting use is shown.
+- Difficult to challenge, reverse or remediate if wrong: TO CONFIRM. No downstream correction process is shown.
+- Designed for multiple purposes or easily adapted beyond its intended use: TO CONFIRM. The prompt is fixed, but the message input is free text and usage controls are not shown.
+- Involves training, fine-tuning or creating a model: No. The code calls an existing model for inference only.
