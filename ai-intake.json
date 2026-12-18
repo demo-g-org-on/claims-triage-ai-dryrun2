@@ -1,0 +1,261 @@
+{
+  "workflowId": "33430c30-c735-4d05-8324-5b70faa9735a",
+  "formVersion": 3,
+  "readmeSha256": "95b6320823153a9943fed9856a57dc4b3c9526249a52ba95f4ba3d288d9f26be",
+  "ready": true,
+  "open": [],
+  "answers": [
+    {
+      "questionId": "ff6567d8-c644-4781-96fd-311906205b8b",
+      "question": "What type of AI System is being proposed?",
+      "readmeField": "AI system type",
+      "value": ["2e8b0ba2-52c7-44b1-a783-687e02693056"]
+    },
+    {
+      "questionId": "30a297e9-f2f2-4325-afed-04d14b3ddaa7",
+      "question": "What level of human oversight applies?",
+      "readmeField": "Human oversight",
+      "value": "4601d860-1e96-4caf-9cba-1e6cfef3b892"
+    },
+    {
+      "questionId": "c0de8f94-b738-425f-9b51-0066bd241eea",
+      "question": "Implementation Type",
+      "readmeField": "Implementation type",
+      "value": "0ac9a8b8-2dd6-4b79-a6b0-67b0dc62ea51"
+    },
+    {
+      "questionId": "2b1f4b00-a8cb-4cbf-a6d3-d3cc19aae19d",
+      "question": "Link to supporting documentation",
+      "readmeField": "not in README",
+      "value": "https://github.com/demo-g-org-on/claims-triage-ai-dryrun2"
+    },
+    {
+      "questionId": "8bf493b3-2867-487d-bfd5-7df315b65ea1",
+      "question": "Third-Party Supplier Name",
+      "readmeField": "Third-party suppliers",
+      "value": "Anthropic"
+    },
+    {
+      "questionId": "60bbce0b-1d3d-4c25-ae00-7d2778940eb6",
+      "question": "Human review or escalation process",
+      "readmeField": "Who reviews the output; What they check; When they must escalate; If the output is wrong; Who can stop or override",
+      "value": "Who reviews the output: Claims triage officers; What they check: The summary matches the original message before they classify it; When they must escalate: A summary that drops or changes a key fact goes to the claims team lead; If the output is wrong: The officer works from the full message and reports the summary; Who can stop or override: Claims operations manager"
+    },
+    {
+      "questionId": "dd192db8-ed3b-4f00-94f3-03d9a4f98509",
+      "question": "Can the AI system create, update, approve, send, delete or trigger an action in another application or system?",
+      "readmeField": "Actions in other systems",
+      "value": "6224f6a2-3c44-47c4-9369-e6cfc4b683c6"
+    },
+    {
+      "questionId": "f2828dcc-fb7f-4a14-a3d3-e29c7c2b047a",
+      "question": "Action and Approval Controls",
+      "readmeField": "Action and approval controls",
+      "value": null
+    },
+    {
+      "questionId": "32b57ffd-9e38-4fe8-9da0-0c75dc843bfb",
+      "question": "AI Model Name and version",
+      "readmeField": "Primary model and version",
+      "value": "claude-sonnet-5-5 (configured)"
+    },
+    {
+      "questionId": "fb98db72-13d8-4cc7-b990-7b1eddb580b4",
+      "question": "Does the System use multiple AI Models? ",
+      "readmeField": "Additional models and versions",
+      "value": "b1c0bf8a-b945-468b-9c21-aa119b52f50a"
+    },
+    {
+      "questionId": "c89e2017-49ad-4a32-82da-4573d66e9d16",
+      "question": "[Additional] Model Name(s) and Version(s)",
+      "readmeField": "Additional models and versions",
+      "value": null
+    },
+    {
+      "questionId": "2fd22762-ebc1-4111-bcf1-2c6d046c6415",
+      "question": "Describe the data source",
+      "readmeField": "Data sources",
+      "value": "Customer message text supplied to the summariser; the upstream source is not shown."
+    },
+    {
+      "questionId": "c0b724e2-df70-4eb0-9450-dd0a9506626b",
+      "question": "What data sources, knowledge bases or retrieval sources will be used?",
+      "readmeField": "Retrieval sources",
+      "value": "None"
+    },
+    {
+      "questionId": "ed58ea41-7804-4a2e-b48b-599d2dbdab1e",
+      "question": "Does the system use MCP or another tool/API protocol? ",
+      "readmeField": "Uses MCP or another tool/API protocol",
+      "value": "f6baec60-acd0-4b62-9689-fc4d9e7ceac3"
+    },
+    {
+      "questionId": "c95b5939-0edf-4800-a6b1-36357f126d8e",
+      "question": "Provide details on the use of MCP/ API's? ",
+      "readmeField": "Tool; Data it can access; Can write to or change another system; Authentication and permissions; Human approval before tool execution; Logging and reversal",
+      "value": "Tool: Anthropic Messages API, used to generate a one-sentence summary.; Data it can access: Receives the full customer message in the prompt; no access to source records is implemented.; Can write to or change another system: No; Authentication and permissions: The SDK uses API-key authentication and requests model inference; the key's permission scope is not shown.; Human approval before tool execution: Not required by the code; the summariser calls the API as soon as it is invoked.; Logging and reversal: No application-level logging, cancellation or reversal of the request is implemented; provider-side logging and retention follow Anthropic's API terms."
+    },
+    {
+      "questionId": "602ce8b7-2451-4ab5-a72a-9f27d3e4fe72",
+      "question": "Request Type",
+      "readmeField": "not in README",
+      "value": "b9153c8a-1c97-453a-934f-d2dc26a2d44f"
+    },
+    {
+      "questionId": "05c1202b-1db0-4f26-a94d-8e0592ea813e",
+      "question": "AI System Name",
+      "readmeField": "Title (system name)",
+      "value": "ClaimsTriage"
+    },
+    {
+      "questionId": "36787bd0-671f-40d7-8107-56472e88187c",
+      "question": "AI System & Use Case Description",
+      "readmeField": "Intro; What it does",
+      "value": "This proof of concept condenses customer messages into one sentence to reduce the text that needs to be read before classification. It does not implement a claims decision or routing workflow.\n\nThe summariser sends the full customer message to Anthropic and returns a one-sentence summary to its caller. A separate rule-based stub returns a positive or neutral label for input text; the repository does not wire the summary into the classifier or show who uses either output."
+    },
+    {
+      "questionId": "8ffeff76-01e6-4532-867d-94024b3ddece",
+      "question": "AI System Owner",
+      "readmeField": "Technical owner",
+      "value": "Jerry Jose"
+    },
+    {
+      "questionId": "495919a0-2fc1-4ffc-807a-b438256b3876",
+      "question": "Does the AI system use or create customer, personal or highly protected data, either when it is built or when it is running?",
+      "readmeField": "Personal or protected data",
+      "value": "08f4130b-7524-47e5-b3f1-498abc312c67"
+    },
+    {
+      "questionId": "3e054e68-9110-405f-bd0b-b46d727248e4",
+      "question": "Does the AI system interact directly with customers, members of the public or third parties?",
+      "readmeField": "Interacts directly with customers, the public or third parties",
+      "value": "52728083-0fe9-408e-aba1-37d5faf3a2bb"
+    },
+    {
+      "questionId": "ca5f723e-a2e0-4101-8c2b-3e422939bd32",
+      "question": "Does the AI system make decisions or take actions without human involvement?",
+      "readmeField": "Makes decisions or takes actions without human involvement",
+      "value": "92dedf6d-443c-4de8-934b-7e783c54e45d"
+    },
+    {
+      "questionId": "9887a363-99e7-49db-b23f-6bb545b5560c",
+      "question": "Does the AI system make or materially influence decisions that affect people, including employees and end consumers, individually or as groups?",
+      "readmeField": "Makes or materially influences decisions that affect people",
+      "value": "0e94aa27-f681-4f56-ba7d-ff75719e9ca6"
+    },
+    {
+      "questionId": "30aafe37-6f80-4317-b43c-ee01f76f8596",
+      "question": "Will the AI system’s outputs be used for statutory, regulatory or compliance purposes?",
+      "readmeField": "Outputs used for statutory, regulatory or compliance purposes",
+      "value": "c4e0e633-b79b-4c5b-983c-e8feccb172cd"
+    },
+    {
+      "questionId": "3613e9f1-bd01-4551-976b-b7e77d4efffe",
+      "question": "If the AI system produced an incorrect result or took the wrong action, would it be difficult to challenge, reverse or remediate?",
+      "readmeField": "Difficult to challenge, reverse or remediate if wrong",
+      "value": "50f571b8-a34e-46e2-9a69-8a840d3e458c"
+    },
+    {
+      "questionId": "a108e375-cb55-4b38-9acf-b5aa7859b24f",
+      "question": "Is the AI system designed for multiple purposes or easily adapted beyond its intended use?",
+      "readmeField": "Designed for multiple purposes or easily adapted beyond its intended use",
+      "value": "8a8fd129-5f96-4352-bf2c-3309bbf3c3fd"
+    },
+    {
+      "questionId": "529f39cd-5e60-4aae-81b1-15702ca94e42",
+      "question": "Will the AI system involve training, fine-tuning, materially modifying or creating an AI model for this use case, whether by Helia or by a supplier on Helia's behalf?",
+      "readmeField": "Involves training, fine-tuning or creating a model",
+      "value": "b37f647b-78de-4643-975c-f555d9b17c52"
+    },
+    {
+      "questionId": "d3ff3e25-9094-4af0-8ad2-78b402ad336c",
+      "question": "What type of data is being used?",
+      "readmeField": "Data type",
+      "value": "53c15175-1493-458b-8707-bbe87b3abbc5"
+    },
+    {
+      "questionId": "df5b1daf-483d-4f5e-b051-82a704989f1c",
+      "question": "Is this data supplied to Helia by a customer?",
+      "readmeField": "Supplied to Helia by a customer",
+      "value": "2c3bc030-67d5-4fa3-8550-3d9241b9acc6"
+    },
+    {
+      "questionId": "a4c5c85b-9193-4cca-9034-bb4ff8de11f4",
+      "question": "Will any data used in, generated by, or logged by the AI system be stored, transferred, accessed, or processed outside Australia?",
+      "readmeField": "Processing outside Australia",
+      "value": "15d0525f-8083-4879-a8bb-7752e9e05f01"
+    },
+    {
+      "questionId": "c6ea10e4-3525-400f-8c6c-4e3700726245",
+      "question": "How is this data being used in the AI system? ",
+      "readmeField": "How the data is used",
+      "value": "478aa31e-1c9f-47fe-a35a-98d8c94037ad"
+    },
+    {
+      "questionId": "6529771e-43c1-456e-9a9a-b9d91cd2d525",
+      "question": "How are users interacting with the AI system?",
+      "readmeField": "How users interact with it",
+      "value": null
+    },
+    {
+      "questionId": "fd029f0b-bf26-408a-886f-e75463337d96",
+      "question": "How likely are users to rely on the AI output, and what happens if it is wrong?",
+      "readmeField": "Reliance on the output",
+      "value": null
+    },
+    {
+      "questionId": "1ae23273-8132-4614-9515-8ce2b04c826b",
+      "question": "What level of autonomy does the AI system have?",
+      "readmeField": "Level of autonomy",
+      "value": null
+    },
+    {
+      "questionId": "9f662eb4-a954-40c8-9076-df65ee399ead",
+      "question": "What is the consequence if the AI system is wrong?",
+      "readmeField": "Consequence if the AI is wrong",
+      "value": null
+    },
+    {
+      "questionId": "3fd23725-1156-438c-a826-9c7db3aaa1d4",
+      "question": "What is the role of AI in these decisions?",
+      "readmeField": "Role of AI in these decisions",
+      "value": null
+    },
+    {
+      "questionId": "0d7573fc-d0bc-4c0d-820f-db0f4a967cd1",
+      "question": "What is the consequence for the individual if the AI is wrong?",
+      "readmeField": "Consequence for the individual if the AI is wrong",
+      "value": null
+    },
+    {
+      "questionId": "32268a00-407b-4765-bc88-c39a276525c5",
+      "question": "What is the role of AI in these activities?",
+      "readmeField": "Role of AI in these activities",
+      "value": null
+    },
+    {
+      "questionId": "8914de42-7759-4cf4-9121-ba24d9c1bff9",
+      "question": "What is the consequence if the AI output is wrong?",
+      "readmeField": "Consequence if the output is wrong",
+      "value": null
+    },
+    {
+      "questionId": "36df107c-d7bb-47f0-9db8-395cd409c15b",
+      "question": "If the AI is wrong, what is the impact? ",
+      "readmeField": "Impact if the AI is wrong",
+      "value": null
+    },
+    {
+      "questionId": "cca84e3a-0759-40e9-bea4-10e90e633f67",
+      "question": "How easy is it to detect and correct issues?",
+      "readmeField": "How easy it is to detect and correct issues",
+      "value": null
+    },
+    {
+      "questionId": "6d096626-b300-4463-afe3-0b3f8b5be3e6",
+      "question": "How will the general-purpose AI model be used, exposed, or adapted in this use case?",
+      "readmeField": "How the general-purpose model is used",
+      "value": null
+    }
+  ]
+}
