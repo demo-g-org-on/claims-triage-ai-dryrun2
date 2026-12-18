@@ -1,17 +1,17 @@
-# TO CONFIRM
+# ClaimsTriage
 
-This proof of concept condenses customer messages into one sentence to reduce the text that needs to be read before classification. It does not implement a claims decision or routing workflow. Owner: TO CONFIRM.
+This proof of concept condenses customer messages into one sentence to reduce the text that needs to be read before classification. It does not implement a claims decision or routing workflow. Owner: Claims Operations.
 
 ## Deployments
 
 | Environment | AWS Bedrock AgentCore runtime | Snowflake objects |
 |---|---|---|
-| dev  | TO CONFIRM | TO CONFIRM |
-| test | TO CONFIRM | TO CONFIRM |
-| prod | TO CONFIRM | TO CONFIRM |
+| dev  | ClaimsTriageAgentCore_dev | DEV_DB.CLAIMS.CLAIMSTRIAGE_AGENT |
+| test | ClaimsTriageAgentCore_tst | TEST_DB.CLAIMS.CLAIMSTRIAGE_AGENT |
+| prod | ClaimsTriageAgentCore_prd | PROD_DB.CLAIMS.CLAIMSTRIAGE_AGENT |
 
-- Container image (ECR): TO CONFIRM
-- Infrastructure stack: TO CONFIRM
+- Container image (ECR): claimstriage-agent
+- Infrastructure stack: claimstriage-<env>
 
 ## AI models
 
@@ -26,8 +26,8 @@ The summariser sends the full customer message to Anthropic and returns a one-se
 
 ## Governance
 
-- Technical owner: TO CONFIRM
-- Business owner: TO CONFIRM
+- Technical owner: Jerry Jose
+- Business owner: Sam Taylor
 - Implementation type: Platform-Enabled
 - AI system type: Generative AI
 - Third-party suppliers: Anthropic
@@ -37,20 +37,20 @@ The summariser sends the full customer message to Anthropic and returns a one-se
 - Data sources: Customer message text supplied to the summariser; the upstream source is not shown.
 - Retrieval sources: None
 - Personal or protected data: Yes
-- Data type: TO CONFIRM
-- Supplied to Helia by a customer: TO CONFIRM
-- Hosting region: TO CONFIRM
-- Processing outside Australia: TO CONFIRM
-- How the data is used: TO CONFIRM
+- Data type: Personal information
+- Supplied to Helia by a customer: Yes
+- Hosting region: AWS ap-southeast-2 (Sydney); Anthropic API (United States)
+- Processing outside Australia: Limited offshore use
+- How the data is used: Limited and contained use
 
 ## Human oversight and actions
 
-- Human oversight: TO CONFIRM
-- Who reviews the output: TO CONFIRM
-- What they check: TO CONFIRM
-- When they must escalate: TO CONFIRM
-- If the output is wrong: TO CONFIRM
-- Who can stop or override: TO CONFIRM
+- Human oversight: Human-in-the-loop
+- Who reviews the output: Claims triage officers
+- What they check: The summary matches the original message before they classify it
+- When they must escalate: A summary that drops or changes a key fact goes to the claims team lead
+- If the output is wrong: The officer works from the full message and reports the summary
+- Who can stop or override: Claims operations manager
 - Actions in other systems: No
 
 ## Tools and APIs
@@ -61,15 +61,15 @@ The summariser sends the full customer message to Anthropic and returns a one-se
 - Can write to or change another system: No
 - Authentication and permissions: The SDK uses API-key authentication and requests model inference; the key's permission scope is not shown.
 - Human approval before tool execution: Not required by the code; the summariser calls the API as soon as it is invoked.
-- Logging and reversal: No application-level logging, cancellation or reversal of the request is implemented; provider-side logging and retention are TO CONFIRM.
+- Logging and reversal: No application-level logging, cancellation or reversal of the request is implemented; provider-side logging and retention follow Anthropic's API terms.
 
 ## Risk screening
 
 - Uses or creates customer, personal or highly protected data: Yes. The summariser sends customer message text to Anthropic and generates a summary from it.
 - Interacts directly with customers, the public or third parties: No. The code has no external user interface or messaging flow; its supplier API call is described above.
-- Makes decisions or takes actions without human involvement: TO CONFIRM. The code generates a summary and a separate label but does not show how either is used.
-- Makes or materially influences decisions that affect people: TO CONFIRM. No downstream decision process is shown.
-- Outputs used for statutory, regulatory or compliance purposes: TO CONFIRM. No downstream reporting use is shown.
-- Difficult to challenge, reverse or remediate if wrong: TO CONFIRM. No downstream correction process is shown.
-- Designed for multiple purposes or easily adapted beyond its intended use: TO CONFIRM. The prompt is fixed, but the message input is free text and usage controls are not shown.
+- Makes decisions or takes actions without human involvement: No. A claims triage officer reads every summary before acting.
+- Makes or materially influences decisions that affect people: No. The summary only saves reading time; officers decide from the full message.
+- Outputs used for statutory, regulatory or compliance purposes: No. Summaries are not used in any reporting.
+- Difficult to challenge, reverse or remediate if wrong: No. The original message is always kept, so a wrong summary is simply ignored.
+- Designed for multiple purposes or easily adapted beyond its intended use: No. The prompt is fixed to one-sentence summaries of customer messages.
 - Involves training, fine-tuning or creating a model: No. The code calls an existing model for inference only.
