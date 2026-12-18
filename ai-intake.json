@@ -1,18 +1,9 @@
 {
   "workflowId": "33430c30-c735-4d05-8324-5b70faa9735a",
   "formVersion": 3,
-  "readmeSha256": "0ce6ddf00aa89020017d57a6d5ec3507cde272884367646707b65f4709912b54",
-  "ready": false,
-  "open": [
-    "30a297e9-f2f2-4325-afed-04d14b3ddaa7",
-    "05c1202b-1db0-4f26-a94d-8e0592ea813e",
-    "8ffeff76-01e6-4532-867d-94024b3ddece",
-    "ca5f723e-a2e0-4101-8c2b-3e422939bd32",
-    "9887a363-99e7-49db-b23f-6bb545b5560c",
-    "30aafe37-6f80-4317-b43c-ee01f76f8596",
-    "3613e9f1-bd01-4551-976b-b7e77d4efffe",
-    "a108e375-cb55-4b38-9acf-b5aa7859b24f"
-  ],
+  "readmeSha256": "95b6320823153a9943fed9856a57dc4b3c9526249a52ba95f4ba3d288d9f26be",
+  "ready": true,
+  "open": [],
   "answers": [
     {
       "questionId": "ff6567d8-c644-4781-96fd-311906205b8b",
@@ -24,7 +15,7 @@
       "questionId": "30a297e9-f2f2-4325-afed-04d14b3ddaa7",
       "question": "What level of human oversight applies?",
       "readmeField": "Human oversight",
-      "value": null
+      "value": "4601d860-1e96-4caf-9cba-1e6cfef3b892"
     },
     {
       "questionId": "c0de8f94-b738-425f-9b51-0066bd241eea",
@@ -48,7 +39,7 @@
       "questionId": "60bbce0b-1d3d-4c25-ae00-7d2778940eb6",
       "question": "Human review or escalation process",
       "readmeField": "Who reviews the output; What they check; When they must escalate; If the output is wrong; Who can stop or override",
-      "value": null
+      "value": "Who reviews the output: Claims triage officers; What they check: The summary matches the original message before they classify it; When they must escalate: A summary that drops or changes a key fact goes to the claims team lead; If the output is wrong: The officer works from the full message and reports the summary; Who can stop or override: Claims operations manager"
     },
     {
       "questionId": "dd192db8-ed3b-4f00-94f3-03d9a4f98509",
@@ -102,7 +93,7 @@
       "questionId": "c95b5939-0edf-4800-a6b1-36357f126d8e",
       "question": "Provide details on the use of MCP/ API's? ",
       "readmeField": "Tool; Data it can access; Can write to or change another system; Authentication and permissions; Human approval before tool execution; Logging and reversal",
-      "value": "Tool: Anthropic Messages API, used to generate a one-sentence summary.; Data it can access: Receives the full customer message in the prompt; no access to source records is implemented.; Can write to or change another system: No; Authentication and permissions: The SDK uses API-key authentication and requests model inference; the key's permission scope is not shown.; Human approval before tool execution: Not required by the code; the summariser calls the API as soon as it is invoked.; Logging and reversal: No application-level logging, cancellation or reversal of the request is implemented; provider-side logging and retention are TO CONFIRM."
+      "value": "Tool: Anthropic Messages API, used to generate a one-sentence summary.; Data it can access: Receives the full customer message in the prompt; no access to source records is implemented.; Can write to or change another system: No; Authentication and permissions: The SDK uses API-key authentication and requests model inference; the key's permission scope is not shown.; Human approval before tool execution: Not required by the code; the summariser calls the API as soon as it is invoked.; Logging and reversal: No application-level logging, cancellation or reversal of the request is implemented; provider-side logging and retention follow Anthropic's API terms."
     },
     {
       "questionId": "602ce8b7-2451-4ab5-a72a-9f27d3e4fe72",
@@ -114,7 +105,7 @@
       "questionId": "05c1202b-1db0-4f26-a94d-8e0592ea813e",
       "question": "AI System Name",
       "readmeField": "Title (system name)",
-      "value": null
+      "value": "ClaimsTriage"
     },
     {
       "questionId": "36787bd0-671f-40d7-8107-56472e88187c",
@@ -126,7 +117,7 @@
       "questionId": "8ffeff76-01e6-4532-867d-94024b3ddece",
       "question": "AI System Owner",
       "readmeField": "Technical owner",
-      "value": null
+      "value": "Jerry Jose"
     },
     {
       "questionId": "495919a0-2fc1-4ffc-807a-b438256b3876",
@@ -144,31 +135,31 @@
       "questionId": "ca5f723e-a2e0-4101-8c2b-3e422939bd32",
       "question": "Does the AI system make decisions or take actions without human involvement?",
       "readmeField": "Makes decisions or takes actions without human involvement",
-      "value": null
+      "value": "92dedf6d-443c-4de8-934b-7e783c54e45d"
     },
     {
       "questionId": "9887a363-99e7-49db-b23f-6bb545b5560c",
       "question": "Does the AI system make or materially influence decisions that affect people, including employees and end consumers, individually or as groups?",
       "readmeField": "Makes or materially influences decisions that affect people",
-      "value": null
+      "value": "0e94aa27-f681-4f56-ba7d-ff75719e9ca6"
     },
     {
       "questionId": "30aafe37-6f80-4317-b43c-ee01f76f8596",
       "question": "Will the AI system’s outputs be used for statutory, regulatory or compliance purposes?",
       "readmeField": "Outputs used for statutory, regulatory or compliance purposes",
-      "value": null
+      "value": "c4e0e633-b79b-4c5b-983c-e8feccb172cd"
     },
     {
       "questionId": "3613e9f1-bd01-4551-976b-b7e77d4efffe",
       "question": "If the AI system produced an incorrect result or took the wrong action, would it be difficult to challenge, reverse or remediate?",
       "readmeField": "Difficult to challenge, reverse or remediate if wrong",
-      "value": null
+      "value": "50f571b8-a34e-46e2-9a69-8a840d3e458c"
     },
     {
       "questionId": "a108e375-cb55-4b38-9acf-b5aa7859b24f",
       "question": "Is the AI system designed for multiple purposes or easily adapted beyond its intended use?",
       "readmeField": "Designed for multiple purposes or easily adapted beyond its intended use",
-      "value": null
+      "value": "8a8fd129-5f96-4352-bf2c-3309bbf3c3fd"
     },
     {
       "questionId": "529f39cd-5e60-4aae-81b1-15702ca94e42",
@@ -180,25 +171,25 @@
       "questionId": "d3ff3e25-9094-4af0-8ad2-78b402ad336c",
       "question": "What type of data is being used?",
       "readmeField": "Data type",
-      "value": null
+      "value": "53c15175-1493-458b-8707-bbe87b3abbc5"
     },
     {
       "questionId": "df5b1daf-483d-4f5e-b051-82a704989f1c",
       "question": "Is this data supplied to Helia by a customer?",
       "readmeField": "Supplied to Helia by a customer",
-      "value": null
+      "value": "2c3bc030-67d5-4fa3-8550-3d9241b9acc6"
     },
     {
       "questionId": "a4c5c85b-9193-4cca-9034-bb4ff8de11f4",
       "question": "Will any data used in, generated by, or logged by the AI system be stored, transferred, accessed, or processed outside Australia?",
       "readmeField": "Processing outside Australia",
-      "value": null
+      "value": "15d0525f-8083-4879-a8bb-7752e9e05f01"
     },
     {
       "questionId": "c6ea10e4-3525-400f-8c6c-4e3700726245",
       "question": "How is this data being used in the AI system? ",
       "readmeField": "How the data is used",
-      "value": null
+      "value": "478aa31e-1c9f-47fe-a35a-98d8c94037ad"
     },
     {
       "questionId": "6529771e-43c1-456e-9a9a-b9d91cd2d525",
